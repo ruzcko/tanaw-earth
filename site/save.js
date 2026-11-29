@@ -8,7 +8,7 @@ const W = 1080;
 const H = 1920;
 // Stories cover the top 14% and the bottom 20%; keep the words between these lines.
 const TEXT_BOTTOM = 1520;
-const WORDMARK_Y = 300; // centre of the wordmark
+const WORDMARK_Y = 303; // centre of the wordmark; its top sits at 270 px, just below the 14% line
 const SCALE = 3; // wordmark size relative to the page's top bar
 const HALO = 3; // text halo blur on the page, in CSS px; scaled with the text below
 
@@ -93,7 +93,7 @@ async function wordmarkImage() {
   const svg = document.querySelector(".wordmark svg").cloneNode(true);
   svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   svg.setAttribute("width", 102 * SCALE);
-  svg.setAttribute("height", 20 * SCALE);
+  svg.setAttribute("height", 22 * SCALE);
   const font = await fontDataUrl(new URL("fonts/michroma-tanaw.woff2", location.href));
   const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
   style.textContent =
@@ -120,14 +120,14 @@ function runs(ctx, text, x, y, sansFont, monoFont, draw = true) {
 
 async function drawWordmark(ctx) {
   const img = await wordmarkImage();
-  // As in the top bar: mark 102 x 20, an 8 px gap, EARTH at 13 px with .32em spacing (trailing space dropped).
+  // As in the top bar: mark 102 x 22, an 8 px gap, EARTH at 13 px with .32em spacing (trailing space dropped).
   const size = 13 * SCALE;
   const spacing = 0.32 * size;
   ctx.font = `400 ${size}px Michroma`;
   const letters = [..."EARTH"].map((c) => ctx.measureText(c).width);
   const earthWidth = letters.reduce((a, b) => a + b + spacing, 0) - spacing;
   const markW = 102 * SCALE;
-  const markH = 20 * SCALE;
+  const markH = 22 * SCALE;
   const gap = 8 * SCALE;
   const left = (W - (markW + gap + earthWidth)) / 2;
   // The mark's bottom edge sits 2.5 px below the TANAW baseline; EARTH shares that baseline.
