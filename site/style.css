@@ -120,7 +120,7 @@ button { font: inherit; }
 }
 .wordmark { color: var(--pic-ink); white-space: nowrap; --m-el: var(--pic-ink); --m-sun: var(--pic-ink); --m-glow: var(--brand-arc-on-space); }
 /* The SVG's bottom edge sits 2.5 px below the TANAW baseline; this puts both words on one baseline. */
-.wordmark svg { width: auto; height: 20px; vertical-align: -2.5px; filter: drop-shadow(0 1px 3px var(--space)); }
+.wordmark svg { width: auto; height: 22px; vertical-align: -2.5px; filter: drop-shadow(0 1px 3px var(--space)); }
 .wordmark span { margin-left: 8px; font: 400 13px/1 var(--logo); letter-spacing: .32em; text-shadow: var(--halo); }
 .top-actions { display: flex; gap: 8px; }
 
